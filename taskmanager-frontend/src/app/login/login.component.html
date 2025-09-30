@@ -10,4 +10,8 @@
         <label class="block text-gray mb-2" for="password">Password</label>
         <input type="password" id="password" class="w-full p-2 border border-gray rounded" [(ngModel)]="password" name="password" required>
       </div>
-      <button type="submit" class="w-full bg-dark-blue text-white p-
+      <button type="submit" class="w-full bg-dark-blue text-white p-2 rounded hover:bg-opacity-90" [disabled]="!loginForm.valid">Login</button>
+    </form>
+    <p class="mt-4 text-gray text-center"><a routerLink="/register" class="text-dark-blue">Register</a></p>
+  </div>
+</div>
