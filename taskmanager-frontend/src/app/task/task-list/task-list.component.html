@@ -1,0 +1,17 @@
+<div class="bg-white p-4 shadow-lg rounded">
+  <h2 class="text-xl text-dark-blue mb-4">Task List</h2>
+  <div *ngIf="loading" class="text-gray">Loading...</div>
+  <div *ngIf="error" class="text-red-500">{{ error }}</div>
+  <div *ngIf="success" class="text-green-500">{{ success }}</div>
+  <div *ngIf="tasks.length === 0 && !loading" class="text-gray">No tasks available.</div>
+  <ul class="space-y-2" *ngIf="tasks.length > 0">
+    <li *ngFor="let task of tasks" class="p-2 border-b border-gray flex justify-between">
+      <span>{{ task.title }} - {{ task.status }}</span>
+      <div>
+        <button class="bg-dark-blue text-white p-1 rounded mr-2" (click)="editTask(task.id)">Edit</button>
+        <button class="bg-gray text-white p-1 rounded" (click)="deleteTask(task.id)">Delete</button>
+      </div>
+    </li>
+  </ul>
+  <button class="mt-4 bg-dark-blue text-white p-2 rounded" (click)="openAddTask()">Add New Task</button>
+</div>

@@ -1,0 +1,13 @@
+<div class="flex h-screen bg-white">
+  <aside class="w-64 bg-dark-blue text-white p-4">
+    <h2 class="text-xl font-bold mb-4">Dashboard</h2>
+    <ul>
+      <li class="mb-2"><a routerLink="/dashboard" class="hover:underline">Tasks</a></li>
+      <li class="mb-2"><a routerLink="/dashboard/add-task" class="hover:underline">Add Task</a></li>
+    </ul>
+    <button class="mt-4 w-full bg-gray text-white p-2 rounded" (click)="onLogout()">Logout</button>
+  </aside>
+  <main class="flex-1 p-6">
+    <router-outlet></router-outlet>
+  </main>
+</div>
